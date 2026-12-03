@@ -1,81 +1,94 @@
-# [Project Name] – design docs
+# [Project Name] – Design Docs
 
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
-[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+> [!IMPORTANT]
+> The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
+> SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Project overview
 
-See the [README](./README.md) for an overview of this project, and how it fits
-alongside the sibling SRS, RFC, plans, audits, and risks repositories.
+A template for design docs —: living, descriptive documentation of a production
+system's architecture.
 
 This repository is documentation, not code. There is nothing to build, lint,
 or run.
 
 ## Project structure
 
-- `design/`. The architectural artifacts, organized into eight views that
-  are extended from the 4+1 architectural view model (and draw on C4 and
-  Arc42). Six views form a ladder from most abstract to most concrete. The
-  other two – `scenarios` and `concepts` – cut across all the other views.
-  Each view is a directory with a `README.md` entry point.
+- **`design/`** — Captures the architectural artifacts, organized into eight
+  views that are extended from the 4+1 architectural view model, and draw on C4
+  and Arc42. Six views form a ladder from the most abstract to most concrete:
+  conceptual, logical, development, process, physical, and technical. Two other
+  views — scenarios and concepts — cut across all the other views. The
+  `glossary.md` file captures architectural and technical terminology that is
+  used throughout the design docs.
 
-  - `conceptual/`, `logical/`, `development/`, `process/`,
-    `physical/`, and `technical/` are the six ladder views, from most
-    abstract to most concrete.
-
-  - `scenarios/` and `concepts/` are the two cross-cutting views.
-
-  - `glossary.md` captures architecture- and technical-specific terms.
-
-- `docs/`. General guidelines for humans on maintaining architectural
-  documentation.
+- **`docs/`** — General guidelines for humans and agents on maintaining the
+  design docs.
 
 ## Workflow
 
-This is living documentation. Design docs do not transition through a state
-machine. There are no per-document lifecycle states – the artifacts on
-`latest/main` are simply the truth about the current architecture, kept honest
-by binding changes to production.
+Design docs have no lifecycle states.
 
-See [CONTRIBUTING.md > Workflow](./CONTRIBUTING.md#workflow) for the
-step-by-step process for introducing a design change.
+1.  If the change embodies a significant architectural decision, decide it first
+    through an RFC.
+
+2.  Branch off `latest/main` as `latest/design/<slug>`.
+
+3.  Edit every affected view in the `design/` directory to the intended final
+    state. Link to the RFC rather than restating rationale.
+
+4.  Commit and open a draft PR titled `create: <description>`. Write the
+    description in full lowercase. Fill in the top of the PR template.
+
+5.  Open a GitHub discussion and cross-link it with the PR.
+
+6.  Once it is in a reviewable state, mark the PR as "ready".
+
+7.  During implementation of the design changes, reconcile drift by keeping the
+    PR up-to-date with reality.
+
+7.  Once live in production, squash-merge as `update: <description>`, delete the
+    branch, and close the discussion.
 
 ## Rules
 
-Agents MUST follow the rules in [CONTRIBUTING.md > Rules](./CONTRIBUTING.md#rules).
-Re-read the rules before editing a design artifact, rather than relying on
-your memory of a prior state of the rules.
+- Write in American English.
+
+- `latest/main` is the default branch and MUST reflect production. A PR MUST
+  NOT be merged until the changes it described are live.
+
+- Describe what the architecture is, in the present tense, not how to get
+  there. Requirements (SRS) and rationale (RFCs) MUST NOT be recorded here.
+
+- Put each artifact in the view that best answers the reader's likely question,
+  and cross-reference from others.
+
+- Every artifact, including diagrams and exports, MUST be referenced from a
+  view's `README.md`.
+
+- Diagrams SHOULD be text (Mermaid, PlantUML, Structurizr DSL). The text source
+  is authoritative over any binary export.
+
+- The issue tracker is only for maintenance of this repository.
 
 ## Skills
 
 The `.agents/skills/` directory provides on-demand skills for maintaining
-the design documentation. See the [README](./.agents/skills/README.md) for
-descriptions of the available skills and their triggers.
+the design docs. See the `README` in that directory for descriptions of the
+available skills and their triggers. It is RECOMMENDED to use these skills
+to drive the design workflow.
 
-It is RECOMMENDED to use these skills to drive the workflow.
+`.claude/skills` is a symlink to `.agents/skills` for auto-discovery by
+Claude Code.
 
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-3: Design Docs**](https://kieranpotts.com/standards/003) \
-  Use when writing, reviewing, or maintaining design docs, RFCs, architecture
-  decision records (ADRs), or architecture audit reports.
-
-- [**TS-4: Modeling**](https://kieranpotts.com/standards/004) \
-  Use when defining architectural views (conceptual, logical, development,
-  process, physical, etc.) or choosing tools/notations for system modeling.
-
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009) \
-  Use when working with Git. Covers commits, branching, merging, integration
-  strategies, cutting releases, and configuring Git/PR/CI tooling.
-
-- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025) \
-  Use when deciding what documentation a project needs, where it should live,
-  who it's for, or whether it's still trustworthy.
-
-- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026) \
-  Use when writing or editing the prose of a technical document. Covers
-  tone-of-voice, headings, terminology, lists, and citations.
+- [**TS-3: Design Docs**](https://kieranpotts.com/standards/003)
+- [**TS-4: Modeling**](https://kieranpotts.com/standards/004)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
+- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025)
+- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026)

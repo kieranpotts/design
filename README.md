@@ -1,5 +1,7 @@
 # 📐 Design Docs
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **A template for maintaining a system's architectural artifacts**
 via version control.
 

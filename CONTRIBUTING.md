@@ -1,6 +1,6 @@
 # Contributing
 
-<!-- Agents MUST read ./AGENTS.md. This document is for humans. -->
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
 These contributing guidelines provide step-by-step instructions for keeping the
 design documentation synchronized with the production system.
