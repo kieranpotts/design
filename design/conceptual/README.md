@@ -1,8 +1,7 @@
 # Conceptual view
 
-This is a strategic, whole-system overview. It names the system's major
-parts and shows how they fit together, without going into how any part is built
-or run.
+This view shows the major parts of the system, who uses them, and how they
+fit together.
 
 It includes:
 
@@ -27,9 +26,7 @@ useful view for non-technical stakeholders.
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample conceptual view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ### The shape of the whole
 

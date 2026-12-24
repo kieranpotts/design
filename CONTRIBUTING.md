@@ -2,24 +2,17 @@
 
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
-These contributing guidelines provide step-by-step instructions for keeping the
-design documentation synchronized with the production system.
-
-The focus here is on the mechanics and guardrails of the process. See the
-[documentation](./docs/) for more general guidance on maintaining good quality
-architectural documentation.
-
-The design documentation is maintained by the technical teams. Anyone with write
-access to this repository may propose changes to it.
+Anyone with write access can propose a design change. The technical teams
+maintain the documentation as the production architecture changes. See the
+[design guide](./docs/) for help choosing a view and documenting the change.
 
 See also [TS-3](https://kieranpotts.com/standards/003)
 for the technical standard that underpins this process.
 
-****
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY herein are to be interpreted as described
-in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
-****
+> [!IMPORTANT]
+> The terms REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD, SHOULD NOT,
+> OPTIONAL, and MAY have the meanings defined in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Workflow
 
@@ -44,20 +37,19 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 5.  Ensure every artifact is referenced from its view's `README.md`.
 
-6.  Commit your changes and open a pull request as a draft, titled `create:
-    <description>`, where `<description>` is a short prose title, written full
-    lowercase, eg. `create: extract the billing service`. Fill out the top of
-    the PR template.
+6.  Commit your changes and open a draft pull request (PR). Use
+    `create: <description>` with a short lowercase description, eg.
+    `create: extract the billing service`. Fill in the top of the PR
+    template. Apply `RECONCILE` if you are correcting a discrepancy
+    between the documentation and production.
 
 7.  Open a [discussion thread](https://github.com/kieranpotts/design/discussions)
     and link the discussion and the pull request to each other.
 
-8.  When the artifacts are ready for review, transition the pull request out of
-    its draft state.
+8.  Mark the PR ready for review when all affected views are complete.
 
-9.  As implementation proceeds, reconcile any drift between the proposed
-    documentation and the real system, so the design docs that are eventually
-    merged will describe the architecture as it was actually built.
+9.  As implementation proceeds, update the proposed documentation to
+    reflect any changes to the design.
 
 10. Confirm the corresponding code and configuration are live in production.
     Squash-merge the pull request, with a message of the form
@@ -111,27 +103,21 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ### Pre-commit hooks
 
-It is RECOMMENDED to install the [pre-commit](https://pre-commit.com) framework
-to enable local validation hooks before committing. You need only to run the
-following command once to install pre-commit system-wide:
+The [pre-commit](https://pre-commit.com) framework is RECOMMENDED for
+local validation. Install it once for your user account.
 
 ```bash
 pipx install pre-commit
 ```
 
-Then install the pre-commit hooks in every local repository where you want
-pre-commit checks to be run:
+Run the following command in each repository where you want to enable checks.
 
 ```bash
 pre-commit install
 ```
 
-This installs all hook types declared in `.pre-commit-config.yaml`
-(`pre-commit`, `commit-msg`).
-
-Edit `./.pre-commit-config.yaml` to configure the pre-commit validation checks
-you want for your project. See the [pre-commit](https://pre-commit.com) docs for
-details.
+This installs the `pre-commit` and `commit-msg` hooks. To change which checks
+run, edit [the pre-commit configuration](./.pre-commit-config.yaml).
 
 ## Contributor license agreement
 

@@ -1,16 +1,9 @@
 # Crosscutting concepts
 
-This architectural view documents the concepts that apply across the whole
-system rather than living in any single component — the domain model, and the
-system-wide approaches to persistence, security, error handling, and
-observability.
-
-This is a cross-cutting viewpoint rather than a discrete abstraction level.
-Where the [scenarios](../scenarios/) view threads specific behaviors through the
-other views, this view captures the recurring, system-wide _concerns_ that those
-behaviors rely on. It answers the question "how does the system handle this
-consistently, everywhere?" — so that a concept is described once, here, instead
-of being rediscovered component by component.
+This view describes how the system handles concerns shared by several
+components, such as persistence, security, and error handling. This is a
+cross-cutting view rather than a abstraction level. Describe each approach
+once and link to it from the [scenarios](../scenarios/) that illustrate it.
 
 It includes:
 
@@ -46,10 +39,7 @@ that realize each concept, and the [scenarios](../scenarios/) that exercise it.
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample crosscutting-concepts view, included to illustrate the
-> format. It describes a fictional catalog and storefront platform for a
-> fictional project ("acme") and is not one of this project's real
-> architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ### Domain model
 
@@ -72,7 +62,7 @@ erDiagram
     string status
     datetime expiresAt
   }
-  ORDER ||--|| RESERVATION : "confirms checkout hold"
+  ORDER |o--|| RESERVATION : "confirms checkout hold"
   ORDER ||--|| PAYMENT : "paid by"
   ORDER {
     string id
@@ -150,8 +140,9 @@ request can be traced across `catalog-service`, `payments-service`, and
 
 ### API conventions
 
-All synchronous inter-service APIs are JSON over HTTPS, versioned in the URL
-path (e.g. `/v1/reservations`), and follow the same error-response shape
-(`{"error": {"code", "message"}}`) across all four backend services, defined
-once in `acme/domain-kit` (see the [development view](../development/)) and
-consumed by every service rather than reimplemented.
+Services exchange JSON over HTTPS. The URL path includes the API version,
+eg. `/v1/reservations`. The sequence diagrams omit the version for brevity.
+
+The [shared package](../development/) `acme/domain-kit` defines the error
+response format. For example, a payment provider outage could produce
+`{"error": {"code": "unavailable", "message": "Payment temporarily unavailable"}}`.

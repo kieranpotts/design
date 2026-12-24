@@ -1,16 +1,8 @@
 # Process view
 
-This section documents the runtime architecture — the processes, threads, and
-services the system runs as, how they communicate and synchronize, and how
-concurrency is handled.
-
-This view answers the questions "what is running?", "how is it threaded?", and
-"how do those processes talk and synchronize?"
-
-The process view describes _what_ executes and _how_ it behaves at runtime, but
-it does not describe _where_ those executables are run – see the
-[physical](../physical/) view for that. The same process structure could be
-deployed across very different topologies without changing.
+This view describes the processes, threads, and services that run together.
+It explains how they communicate and coordinate concurrent work. See the
+[physical view](../physical/) for where each process runs.
 
 It includes:
 
@@ -34,9 +26,7 @@ It includes:
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample process view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ### Runtime units
 
@@ -108,10 +98,12 @@ sequenceDiagram
 
   Shopper->>Web: Submit checkout
   Web->>API: POST /checkout
-  API->>Catalog: POST /reservations/:id/confirm
-  Catalog-->>API: 200 checkout hold confirmed
+  API->>Catalog: POST /reservations
+  Catalog-->>API: 201 checkout hold created
   API->>Payments: POST /payments (idempotency key)
   Payments-->>API: 200 payment captured
+  API->>Catalog: POST /reservations/:id/confirm
+  Catalog-->>API: 200 checkout hold confirmed
   API-->>Web: 200 order confirmed
   Web-->>Shopper: Order confirmation page
   Payments->>Bus: publish order.placed
@@ -119,5 +111,6 @@ sequenceDiagram
   Notify->>Notify: render confirmation email
 ```
 
-See the [checkout scenario](../scenarios/) for the full cross-view trace of
-this flow.
+The API places a hold, requests payment, then confirms the hold. The worker
+sends the confirmation email asynchronously. See the full
+[checkout scenario](../scenarios/checkout.md).

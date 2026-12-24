@@ -1,12 +1,12 @@
 ---
 name: Maintenance
-about: Plan a routine housekeeping chore, scoped to this repository only.
+about: Describe maintenance work for this repository.
 title: ""
 labels: MAINTENANCE
 assignees: ""
 ---
 
-Write a concise description of the maintenance work that needs to be done.
+What needs to change, and why?
 
 ## Steps to complete
 
@@ -16,4 +16,4 @@ Write a concise description of the maintenance work that needs to be done.
 
 ## Additional notes
 
-Add any additional information or context that might help to complete this task.
+Include any links or background that would help someone complete the work.

@@ -1,14 +1,8 @@
 # Physical view
 
-The physical architectural view describes the deployment topology – how the
-software maps onto infrastructure: hosts, networks, data stores, environments,
-and runtime placement.
-
-This view maps the runtime [processes](../process/) to executables that sit on
-real or virtual infrastructure. The [process](../process/) architecture
-describes "what runs"; the physical architecture describes "where it runs".
-Without this view, you wouldn't know if those processes were deployed to a
-single host, a cluster, or a serverless platform.
+This view maps [runtime processes](../process/) to infrastructure. It shows
+where each process runs and how hosts, networks, and data stores connect
+in each environment.
 
 It includes:
 
@@ -35,20 +29,17 @@ It includes:
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample physical view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 The platform runs on AWS, on Amazon EKS (Kubernetes), in the `eu-west-1`
 region. The full deployment topology, including the diagram and per-service
 placement, is documented in
 [`deployment-topology.md`](./deployment-topology.md).
 
-Summary: each backend service (`storefront-api`, `catalog-service`,
-`payments-service`, `notification-worker`) runs as a Kubernetes `Deployment` in
-its own namespace, fronted by an AWS Application Load Balancer via an ingress
-controller. `storefront-web` is served from a CDN (Amazon CloudFront) backed by
-the same EKS cluster. Data stores are managed AWS services outside the
-cluster: Amazon RDS for PostgreSQL (one instance per domain service), Amazon
-ElastiCache for Redis (shared cache), and Amazon MSK (managed Kafka) for the
-event bus.
+CloudFront serves `storefront-web` from the cluster. The Application Load
+Balancer routes API traffic to `storefront-api`, which calls the catalog
+and payment services. The notification worker consumes Kafka events.
+
+Each back-end service runs as a Kubernetes `Deployment` in its own namespace.
+Managed services outside the cluster provide PostgreSQL databases (Amazon
+RDS), a shared Redis cache (Amazon ElastiCache), and Kafka (Amazon MSK).

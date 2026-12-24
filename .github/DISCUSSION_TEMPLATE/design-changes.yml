@@ -31,6 +31,7 @@ body:
         - physical
         - technical
         - scenarios
+        - concepts
     validations:
       required: false
   - type: textarea

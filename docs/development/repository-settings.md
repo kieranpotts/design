@@ -1,8 +1,9 @@
 # Repository settings
 
-This repository's GitHub configuration is defined as code in
-`.github/settings.yml`. The configuration is applied by the "Apply Settings"
-workflow on pushes to the default branch.
+The [Apply GitHub Settings as Code workflow](../../.github/workflows/apply-gh-settings-as-code.yaml)
+runs when a push to `latest/main` changes
+[the repository settings](../../.github/settings.yml). You can also run it
+manually.
 
 ## Setting up the admin token
 
@@ -26,6 +27,5 @@ it cannot change repository settings.
 
 2.  Add it as a repository secret named `ADMIN_TOKEN`.
 
-3.  Trigger the workflow and confirm it applies cleanly.
-
-Until the secret exists, the workflow runs and fails loudly.
+3.  Run the workflow manually and check that the settings were applied.
+    The workflow fails if the secret is missing.

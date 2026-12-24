@@ -2,7 +2,7 @@ Briefly describe the architecture change this documents — what the system look
 like after the change.
 
 - Discussion thread: [Link] _(required)_
-- RFC, if a significant decision drove this change: [Link] _(optional)_
+- RFC for any significant decision behind the change: [Link]
 
 > [!IMPORTANT]
 > Please use the discussion thread linked above, not comments on this pull
@@ -13,7 +13,7 @@ like after the change.
 
 ## Checklist
 
-On opening this PR (open it as a draft):
+### Open a draft PR
 
 - [ ] An associated discussion thread is opened and linked above.
 - [ ] The `RECONCILE` label is added, if this is a drift correction.
@@ -22,18 +22,17 @@ On opening this PR (open it as a draft):
 - [ ] The edits are decision-free. Any significant decision behind the change
   links to its RFC, rather than restating the rationale.
 
-Mark this PR ready for review when:
+### Prepare for review
 
 - [ ] The affected views are edited and ready for stakeholder review.
 - [ ] No generic template text or unfilled placeholders remain.
 - [ ] Every supporting artifact is referenced from its view's `README.md`.
 
-Merge this PR when:
+### Merge the PR
 
 - [ ] The corresponding code, configuration, and infrastructure are live in
   production.
-- [ ] The documentation matches what actually shipped (any drift reconciled back
-  in).
+- [ ] The documentation matches what shipped.
 - [ ] Review feedback in the discussion thread is resolved.
 - [ ] The PR is squash-merged, with subject `update: <description>`.
 - [ ] The associated discussion thread is closed.

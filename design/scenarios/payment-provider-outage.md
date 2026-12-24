@@ -1,10 +1,7 @@
 # Scenario: Payment provider outage
 
 > [!NOTE]
-> This is a sample scenario, included to illustrate the format. It describes a
-> fictional catalog and storefront platform for a fictional project ("acme")
-> and is not one of this project's real architectural views. It is referenced
-> from the [scenarios view README](./README.md).
+> This example describes Acme, a fictional catalog and storefront platform.
 
 This scenario traces a failure-and-recovery path: what happens when Stripe,
 the external payment service provider, is unavailable during checkout.
@@ -23,13 +20,14 @@ sequenceDiagram
   Shopper->>Web: Click "Checkout"
   Web->>API: POST /checkout {cartId}
   API->>Catalog: POST /reservations {productId}
-  Catalog-->>API: 201 checkout hold held (60s TTL)
-  API->>Payments: POST /payments {holdId}
+  Catalog-->>API: 201 checkout hold created (60s TTL)
+  API->>Payments: POST /payments {holdId, idempotencyKey}
   Payments->>Stripe: Authorize card
   Note over Payments,Stripe: Timeout after 5s, no response
-  Payments->>Payments: Retry with backoff (2 attempts)
-  Payments->>Stripe: Authorize card (retry)
-  Note over Payments,Stripe: Still unavailable
+  loop Two retries with exponential backoff
+    Payments->>Stripe: Authorize card (same key)
+    Note over Payments,Stripe: Still unavailable
+  end
   Payments-->>API: 503 payment provider unavailable
   API->>Catalog: DELETE /reservations/:id
   Catalog-->>API: 200 hold released
@@ -39,23 +37,16 @@ sequenceDiagram
 
 ## Views exercised
 
-- **[Process](../process/)** — `payments-service` applies the retry-with-
-  backoff pattern described in [lifecycle and
-  control](../process/#lifecycle-and-control); `storefront-api` surfaces the
-  failure rather than masking it.
-- **[Concepts](../concepts/)** — this is the canonical illustration of the
-  system-wide [error and failure handling](../concepts/) concept: an
-  unavailable external dependency degrades to an explicit, retryable failure
-  rather than a silent inconsistency. It also demonstrates the checkout-hold
-  time-to-live safeguard described under [persistence](../concepts/), which
-  bounds how long a hold can block a product if a release call is itself
-  never made.
-- **[Physical](../physical/)** — Stripe is an external dependency reached only
-  from the `payments-service` namespace; see [external
-  dependencies](../physical/deployment-topology.md#external-dependencies).
+- **[Process](../process/)** — The payment service retries twice. If Stripe
+  remains unavailable, the API releases the hold and tells the shopper
+  to try again.
+- **[Concepts](../concepts/)** — The retries use the same
+  [idempotency key](../concepts/#error-and-failure-handling). If the release
+  request fails, the [hold expires](../concepts/#persistence-and-data).
+- **[Physical](../physical/)** — Only the payment service contacts
+  [Stripe](../physical/deployment-topology.md#external-dependencies).
 
 ## Related risk
 
-The behavior of `payments-service` under sustained provider outage is one of
-the scenarios examined in the fictional [Acme payment flow risk
-workshop](https://github.com/kieranpotts/risks).
+For an example of how the team assesses risks in the payment flow, see the
+[Acme risk register](https://github.com/kieranpotts/risks).

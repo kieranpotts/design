@@ -6,29 +6,13 @@ topology, expressed through a coherent set of architectural views.
 
 ## Living documentation
 
-Most architecture documents rot. Written once at the start of a project — often
-as a slide deck or a wiki page — they are abandoned as the system evolves past
-them. Within months they describe a system that no longer exists, and people
-stop trusting them.
+Review the [design documents](../design/) alongside the code and
+configuration they describe. Keep proposed changes on a branch until the
+implementation is live. That way, a reader checking `latest/main` sees the
+architecture currently in production.
 
-The fundamental issue is that the upkeep of design docs is an entirely separate
-workflow from the development and maintenance of the system they document. The
-solution is to keep design docs close to the code and configuration they
-document, maintained under the same version control workflow, and deeply
-integrated into the change management process.
-
-This keeps the design docs bound to production. The [design
-artifacts](../design/) on `latest/main` describe the architecture as it runs for
-real users right now. A change to those artifacts is not merged to `latest/main`
-until the corresponding change in code and configuration is itself live in
-production.
-
-Old architecture is simply edited away from `latest/main` as the production
-system changes. The history of the architecture lives in the Git log.
-
-The payoff is a single, trustworthy answer to "what does our architecture look
-like?" New engineers, operators, reviewers, and auditors can read it and rely on
-it.
+Replace outdated descriptions when the system changes. Use Git history
+to see how the architecture looked at an earlier revision.
 
 ## Descriptive
 

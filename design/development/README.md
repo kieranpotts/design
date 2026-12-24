@@ -1,13 +1,7 @@
 # Development view
 
-This view describes the static organization of the implementation — the
-repositories the code is divided between, the dependencies between them, the
-filesystem structures within each repository, and the build and packaging
-artifacts that are produced.
-
-Code, as it exists on disk, is mapped to the [logical](../logical/)
-architecture. This is one of the most useful views for developers, as it answers
-the question "how is the codebase laid out?"
+Use this view to find the code for a [logical component](../logical/),
+trace its dependencies, and see how it is built and packaged.
 
 It includes:
 
@@ -31,9 +25,7 @@ It includes:
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample development view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ### Code organization
 

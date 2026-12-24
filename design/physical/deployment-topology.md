@@ -1,10 +1,7 @@
 # Deployment topology — Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample deployment topology, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views. It is
-> referenced from the [physical view README](./README.md).
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ## Production environment
 
@@ -24,6 +21,7 @@ flowchart TB
       end
 
       subgraph eks["EKS cluster: acme-prod"]
+        WebPods["storefront-web<br/>Deployment"]
         subgraph nsapi["namespace: storefront-api"]
           APIPods["storefront-api<br/>Deployment (4 replicas)"]
         end
@@ -54,6 +52,8 @@ flowchart TB
   Shopper -->|HTTPS| CF
   CF -->|static + SSR| ALB
   Partner -->|HTTPS| ALB
+  ALB --> WebPods
+  WebPods --> APIPods
   ALB --> APIPods
   APIPods --> CatalogPods
   APIPods --> PaymentsPods
@@ -117,6 +117,5 @@ directly from the ALB in non-production environments.
 Production spans three availability zones within `eu-west-1`. EKS node groups
 and all `Deployment` resources are spread across AZs via pod topology spread
 constraints. RDS instances run Multi-AZ with automatic failover. MSK brokers
-are one-per-AZ. There is currently no multi-region deployment or DR region;
-region-level failure is accepted as an out-of-scope risk (tracked in the
-[risk register](https://github.com/kieranpotts/risks)).
+are one-per-AZ. The deployment does not provide
+failover to another region.

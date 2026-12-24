@@ -7,7 +7,7 @@
 
 ## Project overview
 
-A template for design docs —: living, descriptive documentation of a production
+A template for design docs — living, descriptive documentation of a production
 system's architecture.
 
 This repository is documentation, not code. There is nothing to build, lint,
@@ -48,7 +48,7 @@ Design docs have no lifecycle states.
 7.  During implementation of the design changes, reconcile drift by keeping the
     PR up-to-date with reality.
 
-7.  Once live in production, squash-merge as `update: <description>`, delete the
+8.  Once live in production, squash-merge as `update: <description>`, delete the
     branch, and close the discussion.
 
 ## Rules
@@ -56,7 +56,7 @@ Design docs have no lifecycle states.
 - Write in American English.
 
 - `latest/main` is the default branch and MUST reflect production. A PR MUST
-  NOT be merged until the changes it described are live.
+  NOT be merged until the changes it describes are live.
 
 - Describe what the architecture is, in the present tense, not how to get
   there. Requirements (SRS) and rationale (RFCs) MUST NOT be recorded here.
@@ -85,7 +85,7 @@ Claude Code.
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
-the relevant standards as-and-when required for the task at hand.
+the relevant standards as needed for the task.
 
 - [**TS-3: Design Docs**](https://kieranpotts.com/standards/003/AGENTS.md)
 - [**TS-4: Modeling**](https://kieranpotts.com/standards/004/AGENTS.md)

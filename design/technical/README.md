@@ -1,17 +1,8 @@
 # Technical view
 
-This section documents the technology stack of the application layer — the
-programming languages, runtimes, and system software the production system is
-built from.
-
-This is the most concrete of all the architectural views. It answers the
-question "what materials is the application made from?" It names real products
-and their version numbers. Where the [conceptual](../conceptual/) view names the
-major parts, and other views between describe the structure and behavior of
-those parts, the technical view records what those parts are concretely made of.
-
-The same stack may be deployed across many [hardware topologies](../physical/),
-and the same topology may host different stacks.
+This view lists the languages, runtimes, and system software used in
+production, including product names and versions. For details of where
+the software runs, see the [physical view](../physical/).
 
 It includes:
 
@@ -32,9 +23,7 @@ It includes:
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample technical view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ### Languages and runtimes
 
@@ -76,7 +65,7 @@ container build.
 
 - The choice of GitHub as the remote forge for all Acme repositories is
   recorded in
-  [RFC 0002 — GitHub for remote forge](https://github.com/kieranpotts/rfc/tree/main/rfc/tooling/acme-github-for-remote-forge).
+  [RFC 0002 — GitHub for remote forge](https://github.com/kieranpotts/rfc/tree/latest/main/rfc/tooling/acme-github-for-remote-forge).
 - The trunk-based branching model used across all backend and frontend
   repositories is recorded in
-  [RFC 0003 — trunk-based branching](https://github.com/kieranpotts/rfc/tree/main/rfc/process/acme-trunk-based-branching).
+  [RFC 0003 — trunk-based branching](https://github.com/kieranpotts/rfc/tree/latest/main/rfc/process/acme-trunk-based-branching).

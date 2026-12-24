@@ -1,8 +1,7 @@
 # Logical view
 
-This architectural view decomposes the [conceptual](../conceptual/) architecture
-into the major functional components of the system. It describes the
-responsibilities of each major component, and how all the components relate.
+This view breaks the [conceptual architecture](../conceptual/) into
+components. It describes each component's responsibilities and relationships.
 
 It includes:
 
@@ -27,9 +26,7 @@ It includes:
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample logical view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 ### Component model
 

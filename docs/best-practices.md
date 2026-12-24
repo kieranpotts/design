@@ -36,8 +36,7 @@ are simply described.
 
 ## Put each artifact in the right view
 
-The seven views exist so that each kind of statement has one home. Before adding
-an artifact, ask which question it answers:
+Choose one of the eight views based on the question the artifact answers.
 
 - "What is this system, at a glance?" → [conceptual](../design/conceptual/)
 - "What is the system made of?" → [logical](../design/logical/)
@@ -47,6 +46,7 @@ an artifact, ask which question it answers:
 - "What is it built from?" → [technical](../design/technical/)
 - "How does a real flow play out end-to-end?" →
   [scenarios](../design/scenarios/)
+- "How do components handle shared concerns?" → [concepts](../design/concepts/)
 
 When an artifact could sit in two views, put it where the reader most likely
 looks first, and cross-reference from the other. Don't duplicate it.
@@ -63,29 +63,18 @@ prose it illustrates.
 If a binary export is needed (for a slide, say), keep the textual source
 alongside it and treat the source as authoritative.
 
-## Right-size the detail
+## Choose the level of detail
 
-Document at the altitude that stays true as the code churns. Architecture
-documentation that mirrors every class and method becomes a second copy of the
-code — expensive to maintain and quickly wrong. Capture the structures,
-boundaries, and interactions that a newcomer cannot easily infer from the code,
-and let the code speak for the fine detail.
+Document boundaries and interactions that a newcomer would struggle to infer
+from the code. A list of every class and method is hard to keep current.
 
-## Keep the documentation honest
+## Check the documentation against production
 
-The documentation's entire value rests on one promise: that `latest/main`
-describes production. Protect it.
+Before merging, compare the affected views with the deployed system. Update
+any details that changed during implementation.
 
-Do not merge a design change until the change is actually live.
-
-When implementation reveals the real architecture differs from what was drafted,
-reconcile the difference back into the artifacts before merging. Never ship a
-description you know to be wrong.
-
-When you notice `latest/main` has drifted from reality (a change shipped without
-updating the docs), open a design change to correct it.
-
-A description that is _mostly_ true is one nobody can trust.
+If a change has already shipped without a documentation update, open a
+pull request to correct the affected views and apply the `RECONCILE` label.
 
 ## Use the discussion thread for debate
 

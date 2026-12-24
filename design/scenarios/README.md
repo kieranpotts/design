@@ -1,20 +1,9 @@
 # Scenarios
 
-This architectural view documents a small set of significant end-to-end flows,
-tracing them through all the other architectural views. Example: a request
-entering through a [deployed](../physical/) component, executing as runtime
-[processes](../process/), and exercising [logical](../logical/) components built
-from the [technical](../technical/) stack.
-
-This is a cross-cutting viewpoint rather than a discrete architectural
-abstraction level. Scenarios cut across all the other abstraction levels,
-showing how real behavior is realized. They answer the question "how does the
-architecture actually realize the important behaviors?"
-
-By drawing threads through all the architectural views, scenarios force all the
-other views to be aligned. They help to validate that all the architectural
-views are consistent with one another. In the process of formalizing scenarios,
-you will expose views that have drifted out of step with the others.
+Trace a significant flow from start to finish. For example, follow a
+checkout request from the storefront to the payment provider and back.
+Compare the components, processes, and hosts at each step with the other
+views. A missing service or an unexpected call can reveal an inconsistency.
 
 Scenarios include:
 
@@ -39,9 +28,7 @@ Scenarios include:
 ## Example: Acme Catalog & Storefront platform
 
 > [!NOTE]
-> This is a sample scenarios view, included to illustrate the format. It
-> describes a fictional catalog and storefront platform for a fictional project
-> ("acme") and is not one of this project's real architectural views.
+> This example describes Acme, a fictional catalog and storefront platform.
 
 Two scenarios are documented for the fictional Acme platform:
 

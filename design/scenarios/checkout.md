@@ -1,10 +1,7 @@
 # Scenario: Checkout
 
 > [!NOTE]
-> This is a sample scenario, included to illustrate the format. It describes a
-> fictional catalog and storefront platform for a fictional project ("acme")
-> and is not one of this project's real architectural views. It is referenced
-> from the [scenarios view README](./README.md).
+> This example describes Acme, a fictional catalog and storefront platform.
 
 This scenario traces a shopper reserving a product and completing payment —
 the [`checkout-and-payments`](https://github.com/kieranpotts/specs) journey —
@@ -30,7 +27,7 @@ sequenceDiagram
   API->>Catalog: POST /reservations {productId}
   Catalog->>CatalogDB: SELECT ... FOR UPDATE, insert hold
   CatalogDB-->>Catalog: hold created
-  Catalog-->>API: 201 checkout hold held
+  Catalog-->>API: 201 checkout hold created
   API->>Payments: POST /payments {holdId, idempotencyKey}
   Payments->>Stripe: Authorize + capture card
   Stripe-->>Payments: payment captured
@@ -62,7 +59,8 @@ sequenceDiagram
   [technical view](../technical/).
 - **[Concepts](../concepts/)** — payment idempotency and checkout-hold
   consistency are instances of the system-wide [error and failure
-  handling](../concepts/) and [persistence](../concepts/) concepts.
+  handling](../concepts/#error-and-failure-handling) and
+  [persistence](../concepts/#persistence-and-data) concepts.
 
 ## Notes
 
