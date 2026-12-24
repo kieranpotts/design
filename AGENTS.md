@@ -87,8 +87,8 @@ Claude Code.
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-3: Design Docs**](https://kieranpotts.com/standards/003)
-- [**TS-4: Modeling**](https://kieranpotts.com/standards/004)
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
-- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025)
-- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026)
+- [**TS-3: Design Docs**](https://kieranpotts.com/standards/003/AGENTS.md)
+- [**TS-4: Modeling**](https://kieranpotts.com/standards/004/AGENTS.md)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
+- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)
+- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026/AGENTS.md)
