@@ -47,20 +47,18 @@ edit them for you.
 
 ## Related skills
 
-- [**draft-design**](../draft-design/) \
-  Opens the branch, pull request, and discussion thread that this skill
-  eventually merges and closes.
+- [**draft-design**](../draft-design/) — Opens the branch, pull request, and
+  discussion thread that this skill eventually merges and closes.
 
-- [**review-design**](../review-design/) \
-  Takes the pull request out of draft. This skill refuses to merge until that
-  has happened.
+- [**review-design**](../review-design/) — Takes the pull request out of draft.
+  This skill refuses to merge until that has happened.
 
-- [**reconcile-design**](../reconcile-design/) \
-  Sits outside this lifecycle. Its corrective pull requests still land through
-  this skill, but their production change is live before drafting even begins.
+- [**reconcile-design**](../reconcile-design/) — Sits outside this lifecycle.
+  Its corrective pull requests still land through this skill, but their
+  production change is live before drafting even begins.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The repository's documented workflow for introducing a design change, of
-  which this skill automates steps 10 and 11.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — Covers the repository's
+  documented workflow for introducing a design change, of which this skill
+  automates a couple of steps.

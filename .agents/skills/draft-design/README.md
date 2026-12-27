@@ -48,21 +48,20 @@ documentation — that is drift, and is corrected by reconciliation instead.
 
 ## Related skills
 
-- [**review-design**](../review-design/) \
-  Takes the pull request this skill opened out of its draft state, once the
-  marked-up views have been filled in with real content.
+- [**review-design**](../review-design/) — Takes the pull request this skill
+  opened out of its draft state, once the marked-up views have been filled
+  in with real content.
 
-- [**complete-design**](../complete-design/) \
-  Merges the pull request into `latest/main`, once review is settled and the
-  corresponding production change is live.
+- [**complete-design**](../complete-design/) — Merges the pull request into
+  `latest/main`, once review is settled and the corresponding production change
+  is live.
 
-- [**reconcile-design**](../reconcile-design/) \
-  Sits outside this lifecycle. It compares `latest/main` against the real
-  production system and drafts a corrective design change when the two have
-  diverged.
+- [**reconcile-design**](../reconcile-design/) — Sits outside this lifecycle.
+  It compares `latest/main` against the real production system and drafts a
+  corrective design change when the two have diverged.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The repository's documented workflow for introducing a design change, which
-  this skill automates the first steps of.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — Covers the repository's
+  documented workflow for introducing a design change, which this skill
+  automates a step or two.

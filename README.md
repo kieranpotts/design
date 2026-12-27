@@ -25,41 +25,38 @@ and configuration are live.
 
 ## Contents
 
-- [**Design**](./design/) \
-  The architectural artifacts, organized into views.
+- [**Design**](./design/) — The architectural artifacts, organized into views.
 
-- [**Contributing**](./CONTRIBUTING.md) \
-  Step-by-step instructions for keeping the design documentation synchronized
-  with the production system.
+- [**Contributing**](./CONTRIBUTING.md) — Step-by-step instructions for keeping
+  the design documentation synchronized with the production system.
 
-- [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) \
-  Guidance and reusable workflows for coding agents.
+- [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) — Guidance and
+  reusable workflows for coding agents.
 
-- [**Documentation**](./docs/) \
-  General guidance on how to get the most out of architectural documentation –
-  what to record, how to keep it honest, and how it relates to the SRS and RFC
-  processes.
+- [**Documentation**](./docs/) — General guidance on how to get the most out of
+  architectural documentation – what to record, how to keep it honest, and how
+  it relates to the SRS and RFC processes.
 
 ## Ecosystem
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
   What does the system do today? What changes have been proposed?
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) (this repository) \
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) (this repository) —
   How is the production system structured, and how do its parts interact?
 
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) —
   Which tasks depend on each other, and what will ship next?
 
-- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) \
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) —
   Which technical options did the team consider, and why did it choose one?
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) —
   What structural problems did reviewers find in the code and data?
 
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) —
   Which security and privacy risks remain, and how are they being managed?
 
 The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection

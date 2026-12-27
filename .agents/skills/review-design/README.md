@@ -46,20 +46,19 @@ only once.
 
 ## Related skills
 
-- [**draft-design**](../draft-design/) \
-  Opens the draft pull request, and the `TODO:` markers it leaves behind are
-  exactly what this skill checks have since been replaced.
+- [**draft-design**](../draft-design/) — Opens the draft pull request, and the
+  `TODO:` markers it leaves behind are exactly what this skill checks have
+  since been replaced.
 
-- [**complete-design**](../complete-design/) \
-  Merges the pull request into `latest/main`, once review is settled and the
-  corresponding production change is live.
+- [**complete-design**](../complete-design/) — Merges the pull request into
+  `latest/main`, once review is settled and the corresponding production change is live.
 
-- [**reconcile-design**](../reconcile-design/) \
-  Sits outside this lifecycle, but the corrective pull requests it drafts
-  rejoin it here, and are reviewed like any other design change.
+- [**reconcile-design**](../reconcile-design/) — Sits outside this lifecycle,
+  but the corrective pull requests it drafts rejoin it here, and are reviewed
+  like any other design change.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The repository's documented workflow for introducing a design change, of
-  which this skill automates step 8.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The repository's documented
+  workflow for introducing a design change, part of of which this skill
+  automates.

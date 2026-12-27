@@ -82,20 +82,18 @@ flowchart LR
 
 ## Related skills
 
-- [**draft-design**](../draft-design/) \
-  Scaffolds a forward-looking design change, for architecture that is about to
-  ship. This skill instead corrects documentation for architecture that has
-  already shipped.
+- [**draft-design**](../draft-design/) — Scaffolds a forward-looking design
+  change, for architecture that is about to ship. This skill instead corrects
+  documentation for architecture that has already shipped.
 
-- [**review-design**](../review-design/) \
-  Takes the corrective pull request this skill drafts out of its draft state,
-  as it would any other design change.
+- [**review-design**](../review-design/) — Takes the corrective pull request
+  this skill drafts out of its draft state, as it would any other design change.
 
-- [**complete-design**](../complete-design/) \
-  Merges the corrective pull request into `latest/main`.
+- [**complete-design**](../complete-design/) — Merges the corrective pull
+  request into `latest/main`.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The repository's documented workflow for introducing a design change, which
-  this skill follows when drafting a correction.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The repository's documented
+  workflow for introducing a design change, which this skill follows when
+  drafting a correction.
