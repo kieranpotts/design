@@ -72,6 +72,9 @@ Design docs have no lifecycle states.
 
 - The issue tracker is only for maintenance of this repository.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## Skills
 
 The `.agents/skills/` directory provides on-demand skills for maintaining
