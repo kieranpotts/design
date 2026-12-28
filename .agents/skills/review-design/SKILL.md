@@ -20,11 +20,10 @@ in yourself.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The design change to check. Infer it from the
+- **Target (REQUIRED)** — The design change to check. Infer it from the
   checked-out branch (`latest/design/<slug>`). If `latest/main` is checked out,
   list the open draft pull requests and ask the user to choose:
 
@@ -49,7 +48,7 @@ prompt the user for clarification.
 - The pull request MUST NOT have been merged, and the discussion thread MUST
   still be open. Landing the change is a later, separate stage.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the design change and its pull request.
 
@@ -81,11 +80,8 @@ prompt the user for clarification.
 
 ## Rules
 
-- You MUST NOT mark ready a change whose every touched view is still just a
-  placeholder.
-
-  A pull request holding nothing but `TODO:` markers has nothing for a
-  reviewer to weigh in on.
+- You MUST NOT mark a change ready while any touched view is still just a
+  placeholder. A `TODO:` marker gives a reviewer nothing to weigh in on.
 
 - You MUST NOT require the wording to be finished.
 
@@ -120,12 +116,9 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The pull request is already out of draft.
+- If the pull request is already out of draft, then run the completeness check
+  anyway and report what you find, but do not re-run `gh pr ready`. Say plainly
+  that the transition had already happened.
 
-  Run the completeness check anyway and report what you find, but do not
-  re-run `gh pr ready`. Say plainly that the transition had already happened.
-
-- The branch has no edits under `design/` at all.
-
-  There is nothing to review. Report this and stop, rather than marking an
-  empty pull request ready.
+- If the branch has no edits under `design/` at all, then report this and stop,
+  rather than marking an empty pull request ready.

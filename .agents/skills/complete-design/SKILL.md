@@ -19,11 +19,10 @@ change is live and the user has explicitly told you to go ahead.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The design change to land. Infer it from the
+- **Target (REQUIRED)** — The design change to land. Infer it from the
   checked-out branch (`latest/design/<slug>`). If `latest/main` is checked out,
   use the user's description, or list the open design-change pull requests and
   ask the user to choose:
@@ -33,14 +32,14 @@ prompt the user for clarification.
     --jq '[.[] | select(.headRefName | startswith("latest/design/"))]'
   ```
 
-- **Description — REQUIRED.** The short prose title of the change, in the
-  present tense, full lowercase, and not terminated by a period, eg. `extract
-  the billing service`. Take it from the pull request title, stripping the
-  `create: ` or `update: ` prefix.
+- **Description (REQUIRED)** — The short prose title of the change, in the
+  present tense, full lowercase, and not terminated by a period, eg.
+  `extract the billing service`. Take it from the pull request title, stripping
+  the `create: ` or `update: ` prefix.
 
-- **Confirmation to merge — REQUIRED.** Explicit instruction from the user
-  that the pull request is to be merged now. Do not infer it from the fact
-  that the skill was invoked.
+- **Confirmation to merge (REQUIRED)** — Explicit instruction from the user that
+  the pull request is to be merged now. Do not infer it from the fact that the
+  skill was invoked.
 
 ## Success criteria
 
@@ -48,10 +47,11 @@ prompt the user for clarification.
   anything you could not verify MUST have been surfaced to the user before the
   merge.
 
-- A single new squash commit MUST exist on `latest/main`, its message of the form
-  `update: <description>`.
+- Exactly one new squash commit MUST exist on `latest/main`, its message of the
+  form `update: <description>`.
 
-- The `latest/design/<slug>` branch MUST no longer exist in the upstream repository.
+- The `latest/design/<slug>` branch MUST no longer exist in the upstream
+  repository.
 
 - The discussion thread MUST be closed as resolved.
 
@@ -59,7 +59,7 @@ prompt the user for clarification.
   [`design/`](../../../design/). Correcting the documentation happens on the
   branch, before the merge gate, not during it.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the design change and its pull request.
 
@@ -159,13 +159,11 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The pull request has merge conflicts with `latest/main`.
+- If the pull request has merge conflicts with `latest/main`, then stop and
+  report them. Another design change landed first. Resolving the conflict is an
+  edit to the artifacts, which belongs on the branch and back through review,
+  not in the merge step.
 
-  Another design change landed first. Stop and report it. Resolving the
-  conflict is an edit to the artifacts, which belongs on the branch and back
-  through review, not in the merge step.
-
-- The pull request has no linked discussion thread.
-
-  Merge as normal, but report the missing thread. Every design change is
-  supposed to have one, so its absence is worth the user knowing about.
+- If the pull request has no linked discussion thread, then merge as normal, but
+  report the missing thread. Every design change is supposed to have one, so its
+  absence is worth the user knowing about.

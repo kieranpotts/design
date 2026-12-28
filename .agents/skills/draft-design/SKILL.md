@@ -21,20 +21,19 @@ Leave the substance of the change to the author.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Description of the design change — REQUIRED.** What is changing in the
+- **Description of the design change (REQUIRED)** — What is changing in the
   production architecture, stated in the present tense, full lowercase, and not
   terminated by a period, eg. `extract the billing service`. Take it from the
   user's own words where they gave them.
 
-- **Slug — OPTIONAL.** A short, hyphen-delimited URL path slug naming the
-  change, eg. `extract-billing-service`. Derive it from the description when
-  the user does not supply one.
+- **Slug (OPTIONAL)** — A short, hyphen-delimited URL path slug naming the
+  change, eg. `extract-billing-service`. Derive it from the description when the
+  user does not supply one.
 
-- **Affected views — OPTIONAL.** The [design views](../../../design/) the
+- **Affected views (OPTIONAL)** — The [design views](../../../design/) the
   change will touch. Infer them from the description, by searching the design
   artifacts for the components the change names. Ask the user when the blast
   radius is not obvious.
@@ -58,7 +57,7 @@ prompt the user for clarification.
   author's job, not this skill's — the scaffolding exists so a human can fill
   it in.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Establish the description and derive the slug from it.
 
@@ -157,17 +156,14 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- An architecturally significant decision underlies the change.
-
-  Significant decisions are recorded as RFCs, not here. Flag to the user that
-  the decision belongs in the
+- If an architecturally significant decision underlies the change, then flag to
+  the user that the decision belongs in the
   [RFC](https://github.com/kieranpotts/rfc) repository first, and note in the
-  `TODO:` markers that the affected artifacts should link out to that RFC
-  rather than restating its rationale.
+  `TODO:` markers that the affected artifacts should link out to that RFC rather
+  than restating its rationale. Significant decisions are recorded as RFCs, not
+  here.
 
-- The change is already live in production and the documentation simply never
-  caught up.
-
-  That is drift, not a forward-looking design change. The comparison against
-  the real system is a separate procedure; say so rather than guessing at
-  what production currently does.
+- If the change is already live in production and the documentation never caught
+  up, then stop and say so, rather than guessing at what production currently
+  does. That is drift, not a forward-looking design change, and correcting it
+  means comparing the docs with the real system.

@@ -27,11 +27,11 @@ via AI agents.
 
 ```mermaid
 flowchart LR
-  draft["🤖🧑<br/><b>draft-design</b>"]:::anthropic
+  draft["🤖<br/><b>draft-design</b>"]:::agentic
   write["🧑<br/>edit design docs"]:::anthropic
-  review["🤖🧑<br/><b>review-design</b>"]:::anthropic
-  complete["🤖🧑<br/><b>complete-design</b>"]:::anthropic
-  reconcile["🤖🧑<br/><b>reconcile-design</b>"]:::anthropic
+  review["🤖<br/><b>review-design</b>"]:::agentic
+  complete["🤖🧑<br/><b>complete-design</b>"]:::interactive
+  reconcile["🤖🧑<br/><b>reconcile-design</b>"]:::interactive
 
   draft ==> write
   write ==> review
@@ -40,8 +40,9 @@ flowchart LR
   reconcile ==> review
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 The agent skills in this project are focused on the mechanics of managing the

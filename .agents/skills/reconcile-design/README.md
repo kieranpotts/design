@@ -38,6 +38,16 @@ does not run unattended.
 > The deployment moved to multi-region last month, but the physical view
 > still shows one region.
 
+## Outcomes
+
+You get a full list of the discrepancies, each naming the view, what the docs
+say, and what production does. Sections that the agent couldn't check against a
+real source are listed as unverified.
+
+For the area you choose, you also get a `latest/design/<slug>` branch with the
+corrections, a draft pull request, and a linked discussion thread. The agent
+flags significant changes that shipped without an RFC.
+
 ## Recommended models
 
 A mid-tier model as a floor, since comparing eight views against a live system
@@ -47,9 +57,9 @@ relocated component.
 
 ## Suggested workflows
 
-This skill sits outside the draft-review-complete progression rather than
-inside it. That progression documents a change *before* it ships; reconciliation
-catches a change that shipped *without* being documented. It is a periodic
+This skill sits outside the draft-review-complete progression rather than inside
+it. That progression documents a change _before_ it ships; reconciliation
+catches a change that shipped _without_ being documented. It is a periodic
 health check — worth running after a busy delivery quarter, before an
 architecture audit, or whenever someone notices the docs no longer read true.
 
@@ -61,11 +71,11 @@ before drafting began.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  draft["🤖🧑<br/>draft a design change"]:::anthropic
+  draft["🤖<br/>draft a design change"]:::agentic
   write["🧑<br/>edit design docs"]:::anthropic
-  review["🤖🧑<br/>review the change"]:::anthropic
-  complete["🤖🧑<br/>land the change"]:::anthropic
-  reconcile["🤖🧑<br/><b>reconcile-design</b>"]:::anthropic
+  review["🤖<br/>review the change"]:::agentic
+  complete["🤖🧑<br/>land the change"]:::interactive
+  reconcile["🤖🧑<br/><b>reconcile-design</b>"]:::interactive
 
   %% Main workflow sequence.
   draft ==> write
@@ -76,8 +86,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

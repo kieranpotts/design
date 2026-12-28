@@ -32,6 +32,15 @@ Or specify the target pull request:
 
 > Review #42
 
+## Outcomes
+
+If the touched views have real content, the pull request is taken out of draft.
+The agent names the pull request and the views it checked, and flags any text
+that reads as a changelog, a requirement, or an unsettled decision.
+
+If a view is still a placeholder, the agent names it and leaves the pull request
+in draft. It never edits the docs or merges the pull request.
+
 ## Recommended models
 
 A fast, cheap model is sufficient. The completeness check is a scan of the diff
@@ -51,7 +60,8 @@ only once.
   since been replaced.
 
 - [**complete-design**](../complete-design/) — Merges the pull request into
-  `latest/main`, once review is settled and the corresponding production change is live.
+  `latest/main`, once review is settled and the corresponding production change
+  is live.
 
 - [**reconcile-design**](../reconcile-design/) — Sits outside this lifecycle,
   but the corrective pull requests it drafts rejoin it here, and are reviewed
@@ -60,5 +70,4 @@ only once.
 ## References
 
 - [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The repository's documented
-  workflow for introducing a design change, part of of which this skill
-  automates.
+  workflow for introducing a design change, part of which this skill automates.

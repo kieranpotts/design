@@ -21,25 +21,24 @@ what you find, then draft a corrective change for the gaps the user picks.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Sources of truth — REQUIRED.** What to compare the documentation against:
+- **Sources of truth (REQUIRED)** — What to compare the documentation against:
   code repositories, infrastructure-as-code, configuration, deployment
   manifests, or inspection of the running system. These live outside this
   repository, so resolve them from the session context, then from the
   environment, then by asking the user. Never assume a path.
 
-- **Known area of drift — OPTIONAL.** Narrows the comparison to one view or
-  one part of the system. All eight [design views](../../../design/) are
-  checked when it is absent.
+- **Known area of drift (OPTIONAL)** — Narrows the comparison to one view or one
+  part of the system. All eight [design views](../../../design/) are checked
+  when it is absent.
 
 ## Success criteria
 
-- A list of drift discrepancies MUST have been reported to the user, each
-  naming the affected view and artifact, what the documentation says, and what
-  production actually does.
+- A list of discrepancies MUST have been reported to the user, each naming the
+  affected view and artifact, what the documentation says, and what production
+  actually does.
 
 - A `latest/design/<slug>` branch MUST exist carrying corrections for one
   coherent area of drift, with the affected artifacts describing the current
@@ -51,12 +50,12 @@ prompt the user for clarification.
 - Any architecturally significant change that reached production without an
   RFC MUST have been flagged to the user.
 
-- Every correction MUST have been committed on the `latest/design/<slug>` branch,
-  and you MUST NOT have committed anything directly to `latest/main`. A
+- Every correction MUST have been committed on the `latest/design/<slug>`
+  branch, and you MUST NOT have committed anything directly to `latest/main`. A
   reconciliation is still a reviewed change, even though production is already
   ahead of the documentation.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Establish the sources of truth.
 
@@ -106,13 +105,12 @@ prompt the user for clarification.
 
 4.  Draft the correction.
 
-    Follow the repository's documented workflow for introducing a design
-    change, in [CONTRIBUTING.md](../../../CONTRIBUTING.md): cut a
-    `latest/design/<slug>` branch from `latest/main` — a slug such as
-    `reconcile-billing-topology` — edit the affected views to describe the
-    current production state, commit with an `update: <description>` message,
-    open a draft pull request, and open a discussion thread cross-linked with
-    it.
+    Follow the repository's documented workflow for introducing a design change,
+    in [CONTRIBUTING.md](../../../CONTRIBUTING.md): cut a `latest/design/<slug>`
+    branch from `latest/main` — a slug such as `reconcile-billing-topology` —
+    edit the affected views to describe the current production state, commit and
+    open a draft pull request, both titled `create: <description>`, and open a
+    discussion thread cross-linked with it.
 
 5.  Note the absence of an RFC, where applicable.
 
@@ -164,14 +162,11 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The documentation is right and production is wrong.
+- If the documentation is right and production is wrong, then report it to the
+  user as an unintended regression, and do not "correct" the documentation to
+  match. Fixing production is out of scope for this skill.
 
-  What you found is an unintended regression, not documentation drift. Report
-  it to the user and do not "correct" the documentation to match. Fixing
-  production is out of scope for this skill.
-
-- The drift is so large that the affected view needs rewriting outright.
-
-  Say so, and confirm the scope with the user before starting. A wholesale
+- If the drift is so large that the affected view needs rewriting outright, then
+  say so, and confirm the scope with the user before starting. A wholesale
   rewrite is still one coherent area of drift, but it is worth an explicit
   decision rather than being arrived at by accident.

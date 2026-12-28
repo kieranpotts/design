@@ -29,6 +29,15 @@ from the description alone. It does not run unattended.
 > We will extract billing into its own service, consuming order events off
 > the bus. Draft changes to the design.
 
+## Outcomes
+
+You get a new `latest/design/<slug>` branch, checked out and pushed, with a
+draft pull request and a discussion thread that link to each other. Each
+affected view carries a `TODO:` marker saying what you need to write there.
+
+The agent reports the branch, the pull request number, and the views it marked
+up.
+
 ## Recommended models
 
 A fast, cheap model is sufficient. The work is mechanical Git and GitHub
