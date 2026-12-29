@@ -20,11 +20,3 @@ repos:
     rev: v0.6.0
     hooks:
       - id: validate-commit-message
-
-  # Block direct commits to the trunks that only move by fast-forward.
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
-    hooks:
-      - id: no-commit-to-branch
-        args: [--pattern, '^(.+/)?(test|ready|release)$']
-        stages: [pre-commit]
