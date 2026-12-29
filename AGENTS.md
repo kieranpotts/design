@@ -51,6 +51,11 @@ Design docs have no lifecycle states.
 8.  Once live in production, squash-merge as `update: <description>`, delete the
     branch, and close the discussion.
 
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - Write in American English.
