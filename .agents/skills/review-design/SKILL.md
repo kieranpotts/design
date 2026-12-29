@@ -102,9 +102,9 @@ Ask the user if a required input is missing or ambiguous.
 - You MUST flag any edit that reads as a requirement or as an unsettled
   decision.
 
-  Keep the artifacts descriptive and decision-free. Redirect requirement
-  changes to the [requirements specification](https://github.com/kieranpotts/specs),
-  and unsettled significant decisions to the
+  Keep the artifacts descriptive and decision-free. Redirect requirement changes
+  to the [requirements specification](https://github.com/kieranpotts/specs), and
+  unsettled significant decisions to the
   [RFC](https://github.com/kieranpotts/rfc) process, which the artifact then
   links out to rather than restating.
 

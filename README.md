@@ -41,11 +41,11 @@ and configuration are live.
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
-  What does the system do today? What changes have been proposed?
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
+  — What does the system do today? What changes have been proposed?
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) (this repository) —
-  How is the production system structured, and how do its parts interact?
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) (this repository)
+  — How is the production system structured, and how do its parts interact?
 
 - [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) —
   Which tasks depend on each other, and what will ship next?

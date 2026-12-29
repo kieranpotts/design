@@ -1,6 +1,7 @@
 # Repository settings
 
-The [Apply GitHub Settings as Code workflow](../../.github/workflows/apply-gh-settings-as-code.yaml)
+The
+[Apply GitHub Settings as Code workflow](../../.github/workflows/apply-gh-settings-as-code.yaml)
 runs when a push to `latest/main` changes
 [the repository settings](../../.github/settings.yml). You can also run it
 manually.

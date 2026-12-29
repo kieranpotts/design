@@ -92,9 +92,9 @@ individual service.
 | `domain-kit` | npm package | GitHub Packages (private) |
 
 Each repository builds and pushes its image on merge to `latest/main`, tagged
-with the commit SHA; the [physical view](../physical/) describes how those images
-are deployed. Branching and merge conventions follow RFC 0003 (trunk-based
-branching), and all repositories are hosted on GitHub per RFC 0002.
+with the commit SHA; the [physical view](../physical/) describes how those
+images are deployed. Branching and merge conventions follow RFC 0003
+(trunk-based branching), and all repositories are hosted on GitHub per RFC 0002.
 
 ### Shared code and ownership
 

@@ -43,32 +43,34 @@ for the technical standard that underpins this process.
     template. Apply `RECONCILE` if you are correcting a discrepancy
     between the documentation and production.
 
-7.  Open a [discussion thread](https://github.com/kieranpotts/design/discussions)
-    and link the discussion and the pull request to each other.
+7.  Open a
+    [discussion thread](https://github.com/kieranpotts/design/discussions) and
+    link the discussion and the pull request to each other.
 
 8.  Mark the PR ready for review when all affected views are complete.
 
 9.  As implementation proceeds, update the proposed documentation to
     reflect any changes to the design.
 
-10. Confirm the corresponding code and configuration are live in production.
-    Squash-merge the pull request, with a message of the form
-    `update: <description>`. Delete the branch.
+10.  Confirm the corresponding code and configuration are live in production.
+     Squash-merge the pull request, with a message of the form
+     `update: <description>`. Delete the branch.
 
-11. Close the discussion thread.
+11.  Close the discussion thread.
 
 ## Rules
 
 - All artifacts MUST be written in American English.
 
-- The `latest/main` trunk MUST be treated as the default branch. The artifacts in
-  [`design/`](./design/) on `latest/main` are the authoritative record of the
+- The `latest/main` trunk MUST be treated as the default branch. The artifacts
+  in [`design/`](./design/) on `latest/main` are the authoritative record of the
   production architecture as it exists right now.
 
 - The documentation MUST be descriptive and decision-free. State what the
   architecture _is_, in the present tense. Requirements MUST NOT be recorded
-  here (they live in the [requirements specification](https://github.com/kieranpotts/specs))
-  and rationale MUST NOT be recorded here either (it lives in the
+  here (they live in the
+  [requirements specification](https://github.com/kieranpotts/specs)) and
+  rationale MUST NOT be recorded here either (it lives in the
   [RFCs](https://github.com/kieranpotts/rfc) archive). Link out to an RFC for
   any significant decision behind a change.
 
