@@ -42,28 +42,28 @@ and configuration are live.
 Use these eight repositories to answer different questions about the same
 system.
 
-- [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — What should we
-  build next, and why?
+- [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) \
+  What should we build next, and why?
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
-  — What does the system do today? What changes have been proposed?
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
+  What does the system do today? What changes have been proposed?
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) (this repository)
-  — How is the production system structured, and how do its parts interact?
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
+  How is the production system structured, and how do its parts interact?
 
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) —
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
   Which tasks depend on each other, and what will ship next?
 
-- [**🔬 Research Reports**](https://github.com/kieranpotts/research) —
+- [**🔬 Research Reports**](https://github.com/kieranpotts/research) \
   What does the outside evidence say, and how sure are we?
 
-- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) —
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) \
   Which technical options did the team consider, and why did it choose one?
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) —
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
   What structural problems did reviewers find in the code and data?
 
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) —
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
   Which security and privacy risks remain, and how are they being managed?
 
 The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection
